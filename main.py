@@ -5,6 +5,7 @@ Exemples :
     python main.py extraire     # télécharge les taux depuis l'API Frankfurter (données BCE)
     python main.py analyser     # statistiques et tendances avec pandas
     python main.py graphiques   # crée les graphiques PNG
+    python main.py risque       # volatilité et corrélation des deux devises
 """
 
 import argparse
@@ -12,6 +13,7 @@ import argparse
 from src.analyse import analyser
 from src.appel_api import extraire
 from src.graphiques import generer_graphiques
+from src.risque import analyser_risque
 
 
 def main():
@@ -23,6 +25,7 @@ def main():
     sous_commandes.add_parser("extraire", help="Télécharge les taux depuis l'API Frankfurter")
     sous_commandes.add_parser("analyser", help="Calcule les statistiques avec pandas")
     sous_commandes.add_parser("graphiques", help="Crée les graphiques PNG dans graphiques/")
+    sous_commandes.add_parser("risque", help="Calcule la volatilité et la corrélation des devises")
 
     args = parser.parse_args()
 
@@ -32,6 +35,8 @@ def main():
         analyser()
     elif args.commande == "graphiques":
         generer_graphiques()
+    elif args.commande == "risque":
+        analyser_risque()
 
 
 if __name__ == "__main__":
