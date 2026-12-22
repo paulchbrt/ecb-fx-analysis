@@ -11,6 +11,7 @@ Entrée : le CSV de la 1re devise (créé par l'étape d'extraction).
 import pandas as pd
 
 from src.config import DEVISE_1, chemin_csv, colonne
+from src.serie_taux import SerieTaux
 
 # Paramètres lus dans src/config.py
 CHEMIN_CSV = chemin_csv(DEVISE_1)
@@ -76,13 +77,6 @@ def combler_jours_ouvres(df):
 # Indicateurs
 # ---------------------------------------------------------------------------
 
-def variation_periode(df):
-    """Renvoie la variation en % entre le premier et le dernier taux."""
-    premier = df[COLONNE].iloc[0]
-    dernier = df[COLONNE].iloc[-1]
-    return (dernier / premier - 1) * 100
-
-
 def ajouter_moyenne_mobile(df, fenetre=20):
     """Ajoute une colonne de moyenne mobile sur `fenetre` jours ouvrés."""
     df = df.copy()
@@ -102,6 +96,8 @@ def reechantillonner_mensuel(df):
 def analyser():
     """Charge les taux, affiche les statistiques puis les indicateurs de tendance."""
     df = charger_taux(CHEMIN_CSV)
+    # Série créée avant le forward-fill : ses calculs portent sur les jours publiés
+    serie = SerieTaux(DEVISE_1, df[COLONNE])
 
     print("=" * 50)
     print("STATISTIQUES DESCRIPTIVES (jours publiés)")
@@ -121,7 +117,8 @@ def analyser():
     df = combler_jours_ouvres(df)
     print(f"Lignes après réindexation : {len(df)}\n")
 
-    print(f"Variation sur la période : {variation_periode(df):.2f} %\n")
+    print(f"Taux moyen (jours publiés) : {serie.moyenne():.4f}")
+    print(f"Variation sur la période : {serie.variation():.2f} %\n")
 
     df = ajouter_moyenne_mobile(df, fenetre=20)
     print("Moyenne mobile (dernières lignes) :")

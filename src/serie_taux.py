@@ -28,13 +28,6 @@ class SerieTaux:
         dernier = self.taux.iloc[-1]
         return (dernier / premier - 1) * 100
 
-    def taux_a_date(self, date):
-        """Renvoie le taux à une date donnée ('AAAA-MM-JJ'), ou None si pas de publication."""
-        try:
-            return self.taux.loc[pd.Timestamp(date)]
-        except KeyError:
-            return None
-
 
 def charger_serie(devise):
     """Lit le CSV d'une devise et renvoie un objet SerieTaux."""

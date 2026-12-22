@@ -19,7 +19,8 @@ def appeler_api(url):
     """Envoie la requête à l'API et renvoie la réponse sous forme de dictionnaire."""
     # L'en-tête User-Agent évite le refus (erreur 403) de certaines requêtes Python
     requete = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(requete) as reponse:
+    # timeout=10 : abandonne si le serveur ne répond pas en 10 secondes
+    with urllib.request.urlopen(requete, timeout=10) as reponse:
         return json.loads(reponse.read())
 
 
@@ -59,8 +60,9 @@ def extraire():
             logging.error(f"Erreur HTTP {erreur.code} pour {devise}")
             print(f"Erreur : le serveur a refusé la requête pour {devise} (code {erreur.code})")
 
-        except urllib.error.URLError as erreur:
-            logging.error(f"Pas de connexion au serveur : {erreur.reason}")
+        except (urllib.error.URLError, TimeoutError) as erreur:
+            # TimeoutError n'a pas d'attribut reason : on journalise l'erreur entière
+            logging.error(f"Pas de connexion au serveur : {erreur}")
             print("Erreur : impossible de joindre l'API. Vérifie la connexion internet.")
 
         except json.JSONDecodeError:
@@ -70,7 +72,11 @@ def extraire():
         else:
             # Exécuté seulement si aucune erreur n'a eu lieu dans le try
             if not donnees.get("rates"):
-                logging.warning(f"Réponse vide pour {devise}")
+                # Aucun taux reçu : on n'enregistre rien pour ne pas écraser le CSV existant
+                logging.error(f"Aucun taux dans la réponse pour {devise} : {donnees}")
+                print(f"Erreur : l'API n'a renvoyé aucun taux pour {devise}. "
+                      "Les fichiers existants sont conservés.")
+                continue
             chemin = enregistrer(devise, donnees)
             logging.info(f"{len(donnees['rates'])} taux {devise} enregistrés dans {chemin}")
             print(f"{devise} : {len(donnees['rates'])} taux enregistrés dans {chemin}")

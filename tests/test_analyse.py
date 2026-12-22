@@ -3,8 +3,9 @@
 import pandas as pd
 import pytest
 
-from src.analyse import COLONNE, combler_jours_ouvres, variation_periode
+from src.analyse import COLONNE, combler_jours_ouvres
 from src.graphiques import base_100
+from src.serie_taux import SerieTaux
 
 
 def creer_df(dates, taux):
@@ -14,10 +15,17 @@ def creer_df(dates, taux):
     return df
 
 
-def test_variation_periode():
+def test_serie_taux_moyenne_et_variation():
+    taux = pd.Series(
+        [1.00, 0.95, 1.10],
+        index=pd.to_datetime(["2026-01-05", "2026-01-06", "2026-01-07"]),
+    )
+    serie = SerieTaux("USD", taux)
+
+    # (1,00 + 0,95 + 1,10) / 3 = 1,0167
+    assert serie.moyenne() == pytest.approx(3.05 / 3)
     # De 1,00 à 1,10 : +10 %, quelles que soient les valeurs intermédiaires
-    df = creer_df(["2026-01-05", "2026-01-06", "2026-01-07"], [1.00, 0.95, 1.10])
-    assert variation_periode(df) == pytest.approx(10.0)
+    assert serie.variation() == pytest.approx(10.0)
 
 
 def test_forward_fill_jour_ferie():
