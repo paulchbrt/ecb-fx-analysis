@@ -1,5 +1,5 @@
 """
-Récupération des taux de change de la BCE (séances 1 et 2, réunies et mises en fonction).
+Récupération des taux de change de référence de la BCE via l'API Frankfurter.
 
 Pour chaque devise : appel à l'API Frankfurter protégé par try/except, journalisation
 dans app.log, réponse brute enregistrée dans cache/ et CSV simple dans donnees/.
@@ -38,7 +38,7 @@ def enregistrer(devise, donnees):
 
 
 def extraire():
-    """Télécharge et enregistre les taux des deux devises du groupe."""
+    """Télécharge et enregistre les taux des deux devises étudiées."""
     # Configuré ici (et non en haut du fichier) pour que seules les étapes
     # d'extraction écrivent dans app.log
     logging.basicConfig(

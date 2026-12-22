@@ -1,11 +1,11 @@
 """
-Séance 4 — Partie C : visualiser les taux avec matplotlib.
+Graphiques matplotlib des taux de change.
 
-C.1 : courbe de l'évolution d'une devise sur la période.
-C.2 : comparaison des deux devises, histogramme des variations quotidiennes (subplots).
+- évolution du taux de la 1re devise sur la période ;
+- comparaison des deux devises en base 100 ;
+- histogrammes des variations quotidiennes.
 
 Toutes les figures sont sauvegardées en PNG dans le dossier graphiques/.
-Installation préalable : python3 -m pip install matplotlib
 """
 
 from pathlib import Path
@@ -19,7 +19,7 @@ DOSSIER = Path("graphiques")
 
 
 # ---------------------------------------------------------------------------
-# C.1 — Une première courbe
+# Évolution d'une devise
 # ---------------------------------------------------------------------------
 
 def tracer_evolution(serie):
@@ -40,7 +40,7 @@ def tracer_evolution(serie):
 
 
 # ---------------------------------------------------------------------------
-# C.2 — Plusieurs graphiques
+# Comparaison des deux devises
 # ---------------------------------------------------------------------------
 
 def comparer_devises(serie_1, serie_2):
@@ -98,9 +98,9 @@ def generer_graphiques():
     serie_1 = charger_serie(DEVISE_1)
     serie_2 = charger_serie(DEVISE_2)
 
-    tracer_evolution(serie_1)                  # C.1
-    comparer_devises(serie_1, serie_2)         # C.2
-    histogrammes_variations(serie_1, serie_2)  # C.2
+    tracer_evolution(serie_1)
+    comparer_devises(serie_1, serie_2)
+    histogrammes_variations(serie_1, serie_2)
 
 
 if __name__ == "__main__":

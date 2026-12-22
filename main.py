@@ -2,9 +2,9 @@
 Point d'entrée du projet : une commande unique avec des sous-commandes.
 
 Exemples :
-    python3 main.py extraire     # télécharge les taux depuis l'API de la BCE
-    python3 main.py analyser     # analyse des taux avec pandas (séance 3)
-    python3 main.py graphiques   # crée les graphiques PNG (séance 4)
+    python main.py extraire     # télécharge les taux depuis l'API Frankfurter (données BCE)
+    python main.py analyser     # statistiques et tendances avec pandas
+    python main.py graphiques   # crée les graphiques PNG
 """
 
 import argparse

@@ -6,7 +6,7 @@ tous les autres fichiers lisent leurs réglages ici.
 """
 
 DEVISE_1 = "USD"
-DEVISE_2 = "GBP"  
+DEVISE_2 = "GBP"
 
 DEBUT = "2026-01-01"
 FIN = "2026-09-01"
