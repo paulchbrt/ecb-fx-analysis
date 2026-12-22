@@ -18,6 +18,16 @@ from src.serie_taux import charger_serie
 DOSSIER = Path("graphiques")
 
 
+def base_100(taux):
+    """
+    Ramène une série de taux en base 100 : chaque valeur est divisée par la première.
+
+    Deux devises aux niveaux très différents partent ainsi du même point (100),
+    ce qui permet de comparer directement leur évolution en %.
+    """
+    return taux / taux.iloc[0] * 100
+
+
 # ---------------------------------------------------------------------------
 # Évolution d'une devise
 # ---------------------------------------------------------------------------
@@ -47,12 +57,9 @@ def comparer_devises(serie_1, serie_2):
     """Compare les deux devises sur un même graphique, en base 100."""
     fig, ax = plt.subplots(figsize=(10, 5))
 
-    # Base 100 : on divise chaque série par sa première valeur.
-    # Les deux devises ont des niveaux très différents ; en base 100,
-    # elles partent du même point et on compare directement leur évolution en %.
     for serie in [serie_1, serie_2]:
-        base_100 = serie.taux / serie.taux.iloc[0] * 100
-        ax.plot(base_100.index, base_100.values, label=f"EUR/{serie.devise}")
+        indice = base_100(serie.taux)
+        ax.plot(indice.index, indice.values, label=f"EUR/{serie.devise}")
 
     ax.axhline(100, color="gray", linestyle="--", linewidth=1)
     ax.set_title(f"EUR/{serie_1.devise} et EUR/{serie_2.devise} (base 100 au premier jour)")
