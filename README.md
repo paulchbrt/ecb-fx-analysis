@@ -15,7 +15,7 @@ Outils : Python 3.11+, pandas, numpy, matplotlib, pytest, argparse et logging.
 ## Installation
 
 ```bash
-git clone <url-du-depot>
+git clone https://github.com/paulchbrt/ecb-fx-analysis.git
 cd ecb-fx-analysis
 python3 -m venv .venv
 source .venv/bin/activate        # Windows : .venv\Scripts\activate
